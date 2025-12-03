@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jogo Interativo – Somando com Figuras</title>
+
+    <style>
+        body {
+            font-family: "Comic Sans MS", Arial;
+            background: #fff5cf;
+            text-align: center;
+            padding: 30px;
+        }
+
+        #box {
+            background: white;
+            width: 420px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0px 0px 12px #c6c6c6;
+        }
+
+        h2 {
+            color: #ff7b00;
+        }
+
+        .opcao {
+            display: block;
+            background: #ffb347;
+            border: none;
+            margin: 10px auto;
+            padding: 15px;
+            width: 70%;
+            border-radius: 15px;
+            font-size: 20px;
+            color: white;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .opcao:hover {
+            background: #ff9f1c;
+        }
+
+        #resultado {
+            font-size: 24px;
+            font-weight: bold;
+            margin-top: 20px;
+            height: 40px;
+        }
+
+        #pontos {
+            color: #6a00ff;
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        #pergunta {
+            font-size: 22px;
+            margin-bottom: 20px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div id="box">
+        <h2>🎮 Jogo de Soma – Infantil</h2>
+        <p id="pontos">Pontos: 0</p>
+        <p id="pergunta">Clique em Nova Pergunta</p>
+
+        <button class="opcao" id="op1" onclick="verificar(this)"></button>
+        <button class="opcao" id="op2" onclick="verificar(this)"></button>
+        <button class="opcao" id="op3" onclick="verificar(this)"></button>
+
+        <button onclick="novaPergunta()">🔄 Nova Pergunta</button>
+
+        <p id="resultado"></p>
+    </div>
+
+    <!-- Sons -->
+    <audio id="somAcerto">
+        <source src="https://actions.google.com/sounds/v1/cartoon/wood_plank_flicks.ogg" type="audio/ogg">
+    </audio>
+
+    <audio id="somErro">
+        <source src="https://actions.google.com/sounds/v1/cartoon/clang_and_wobble.ogg" type="audio/ogg">
+    </audio>
+
+    <script>
+        let respostaCorreta = 0;
+        let pontos = 0;
+
+        function novaPergunta() {
+            let n1 = Math.floor(Math.random() * 9) + 1;
+            let n2 = Math.floor(Math.random() * 9) + 1;
+            respostaCorreta = n1 + n2;
+
+            document.getElementById("pergunta").innerText = 
+                `Quanto é ${n1} + ${n2}?`;
+
+            // gerar alternativas
+            let alternativas = [
+                respostaCorreta,
+                respostaCorreta + (Math.floor(Math.random() * 3) + 1),
+                respostaCorreta - (Math.floor(Math.random() * 3) + 1)
+            ];
+
+            // embaralhar
+            alternativas.sort(() => Math.random() - 0.5);
+
+            document.getElementById("op1").innerText = alternativas[0];
+            document.getElementById("op2").innerText = alternativas[1];
+            document.getElementById("op3").innerText = alternativas[2];
+
+            document.getElementById("resultado").innerText = "";
+        }
+
+        function verificar(botao) {
+            let escolha = Number(botao.innerText);
+            let res = document.getElementById("resultado");
+            let somAcerto = document.getElementById("somAcerto");
+            let somErro = document.getElementById("somErro");
+
+            if (escolha === respostaCorreta) {
+                res.innerText = "✔️ Acertou! Muito bem!";
+                res.style.color = "green";
+                somAcerto.play();
+                pontos++;
+            } else {
+                res.innerText = "❌ Errou! Tente novamente!";
+                res.style.color = "red";
+                somErro.play();
+                if (pontos > 0) pontos--;
+            }
+
+            document.getElementById("pontos").innerText = `Pontos: ${pontos}`;
+        }
+    </script>
+
+</body>
+</html>
